@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="../" />
+    <meta name="theme-color" content="#173D2B" />
+    <meta name="description" content="Revisa tu carrito de productos agrícolas en AgroConecta." />
+    <link rel="icon" href="assets/logos/agroconecta-icon-48.png" type="image/png" sizes="48x48" />
+    <link rel="stylesheet" href="css/base/styles.css" />
+    <link rel="stylesheet" href="css/pages/catalog.css" />
+    <link rel="stylesheet" href="css/pages/cart.css" />
+    <title>Mi carrito - AgroConecta</title>
+    <script src="js/core/routes.js"></script>
+  </head>
+  <body>
+    <header class="header catalog-header">
+      <div class="container nav">
+        <a class="brand" href="pages/index.html" aria-label="AgroConecta, inicio">
+          <img class="brand-logo" src="assets/logos/agroconecta-icon-192.png" alt="" />
+          <span class="brand-copy"><strong>AgroConecta</strong><small>Del campo a tu mesa</small></span>
+        </a>
+        <nav class="nav-links" id="primaryNavigation" aria-label="Navegación principal">
+          <a href="pages/index.html">Inicio</a>
+          <a href="pages/catalog.html">Productos</a>
+          <a class="active" href="pages/cart.html">Mi carrito</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="icon-btn cart-button" href="pages/cart.html" aria-label="Ver carrito">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h9.7l2.3-8H6"/><circle cx="9" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></svg>
+            <span class="cart-count" data-cart-count aria-live="polite" hidden>0</span>
+          </a>
+          <a class="login-btn" href="pages/account.html">Mi cuenta</a>
+          <button class="nav-toggle" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primaryNavigation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="cart-page">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Ruta"><a href="pages/index.html">Inicio</a><span>/</span><span>Mi carrito</span></nav>
+        <div class="cart-page-heading">
+          <div><span class="section-kicker">Tu selección</span><h1>Mi carrito</h1><p>Guarda y revisa los productos que te interesan.</p></div>
+          <a class="cart-back-link" href="pages/catalog.html">Seguir explorando <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="cart-page-status" id="cartPageStatus" role="status" aria-live="polite"></p>
+        <div class="cart-page-layout">
+          <section class="cart-page-items" id="cartPageItems" aria-label="Productos en el carrito"></section>
+          <aside class="cart-summary">
+            <h2>Resumen</h2>
+            <div class="cart-summary-row"><span>Productos</span><strong id="cartPageCount">0</strong></div>
+            <div class="cart-summary-row"><span>Subtotal estimado</span><strong id="cartPageTotal">COP $0</strong></div>
+            <p>El subtotal es una referencia. Confirma precio, disponibilidad, entrega y pago directamente con cada vendedor.</p>
+            <button type="button" class="cart-summary-cta" id="coordinatePurchaseButton" disabled>Solicitar compra a vendedores</button>
+            <a class="cart-login-link" id="cartLoginLink" href="pages/index.html?auth=login" hidden>Inicia sesión para continuar</a>
+            <a class="cart-messages-link" id="cartMessagesLink" href="pages/mensajes.html" hidden>Ver mis mensajes</a>
+            <button type="button" class="cart-clear-button" id="clearCartButton" disabled>Vaciar carrito</button>
+            <a class="cart-summary-cta" href="pages/catalog.html">Explorar productos</a>
+          </aside>
+        </div>
+        <p class="cart-page-disclaimer">AgroConecta no procesa pedidos ni pagos en línea. Las publicaciones marcadas como demostración no son ofertas reales.</p>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config/supabase-config.js"></script>
+    <script src="js/config/supabase-client.js"></script>
+    <script src="js/core/media.js"></script>
+    <script src="js/core/cart.js"></script>
+    <script src="js/core/navigation.js"></script>
+    <script src="js/cart/cart-page.js"></script>
+  </body>
+</html>

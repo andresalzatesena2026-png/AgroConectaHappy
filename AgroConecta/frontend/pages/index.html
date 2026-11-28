@@ -6,10 +6,6 @@
     <base href="../" />
     <meta name="description" content="AgroConecta conecta directamente a productores agrícolas de alimentos vegetales con sus compradores." />
     <meta name="theme-color" content="#173D2B" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="AgroConecta - Del campo a tu mesa" />
-    <meta property="og:description" content="Conectamos el campo con nuevas oportunidades." />
-    <meta property="og:image" content="assets/images/products/hero-produce.jpg" />
     <link rel="icon" href="assets/logos/agroconecta-icon-48.png" type="image/png" sizes="48x48" />
     <link rel="icon" href="assets/logos/agroconecta-icon-96.png" type="image/png" sizes="96x96" />
     <link rel="icon" href="assets/logos/agroconecta-icon-192.png" type="image/png" sizes="192x192" />
@@ -20,29 +16,28 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/base/styles.css" />
     <link rel="stylesheet" href="css/pages/auth.css" />
-      <script src="js/core/routes.js"></script>
+    <script src="js/core/routes.js"></script>
   </head>
   <body class="home-page">
     <div class="announcement">
       <div class="container announcement-inner">
         <span><strong>Compra local</strong> conecta directamente con agricultores de tu región</span>
-        <a href="pages/index.html#como-funciona">Conoce cómo funciona <span aria-hidden="true">→</span></a>
+        <a href="#como-funciona">Conoce cómo funciona <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
     <header class="header">
       <div class="container nav">
-        <a class="brand" href="pages/index.html" aria-label="AgroConecta, inicio">
-          <img class="brand-logo" src="assets/logos/logo-symbol.png" alt="" />
+        <a class="brand" href="#" aria-label="AgroConecta, inicio">
+          <img class="brand-logo" src="assets/logos/agroconecta-icon-192.png" alt="" />
           <span class="brand-copy"><strong>AgroConecta</strong><small>Del campo a tu mesa</small></span>
         </a>
 
         <nav class="nav-links" id="primaryNavigation" aria-label="Navegación principal">
-          <a class="active" href="pages/index.html">Inicio</a>
+          <a class="active" href="#">Inicio</a>
           <a href="pages/catalog.html">Productos</a>
-          <a href="pages/index.html#como-funciona">Cómo funciona</a>
-          <a href="pages/index.html#vender">Vender</a>
-          <a href="pages/account.html">Mi cuenta</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#vender">Vender</a>
         </nav>
 
         <div class="nav-actions">
@@ -51,12 +46,12 @@
           </a>
           <button class="icon-btn cart-button" id="cartButton" aria-label="Abrir carrito">
             <svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h9.7l2.3-8H6"/><circle cx="9" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></svg>
-            <span class="cart-count" id="cartCount" aria-live="polite" hidden>0</span>
+            <span class="cart-count" id="cartCount">0</span>
           </button>
           <button class="nav-toggle" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primaryNavigation">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
-          <button class="login-btn" id="loginButton">Ingresar</button>
+          <button class="login-btn" id="loginButton">Mi cuenta</button>
         </div>
       </div>
     </header>
@@ -66,8 +61,8 @@
         <div class="container hero-grid">
           <div class="hero-copy">
             <div class="eyebrow"><span></span> Comercio justo y local</div>
-            <h1>Conectamos el campo con <em>nuevas oportunidades.</em></h1>
-            <p>Frutas, hortalizas, granos y mucho más, directamente de quienes cultivan la tierra.</p>
+            <h1>Del campo a tu mesa, <em>más cerca.</em></h1>
+            <p>Compra directo a quienes cultivan frutas, verduras, raíces y granos frescos en tu región.</p>
             <div class="search-box" id="searchBox">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
               <input id="searchInput" type="search" placeholder="¿Qué producto estás buscando?" aria-label="Buscar producto" />
@@ -76,10 +71,6 @@
             <div class="trust-row">
               <span class="trust-mark" aria-hidden="true">✓</span>
               <div><strong>Un espacio para conectar</strong><br /><span>productores y compradores de alimentos vegetales</span></div>
-            </div>
-            <div class="hero-links">
-              <a class="hero-explore" href="pages/catalog.html">Explorar productos <span aria-hidden="true">→</span></a>
-              <span>Del campo colombiano, directo a tu mesa</span>
             </div>
           </div>
 
@@ -96,24 +87,12 @@
               <span class="leaf-icon" aria-hidden="true">◒</span>
               <div><strong>Cosecha local</strong><span>Frescura de temporada</span></div>
             </div>
-            <div class="hero-farmer-card">
-              <img src="assets/images/how-it-works/productor-cafetero-cauca.jpg" alt="" loading="lazy" decoding="async" />
-              <span><strong>El campo colombiano</strong><small>Personas y cosechas que conectan</small></span>
-            </div>
           </div>
         </div>
       </section>
 
       <section class="categories" aria-label="Categorías de productos">
         <div class="container category-grid" id="categoryGrid"></div>
-      </section>
-
-      <section class="value-strip" aria-label="Lo que encuentras en AgroConecta">
-        <div class="container value-strip-grid">
-          <article><span aria-hidden="true">🌿</span><div><strong>Agrovegetal</strong><small>Frutas, hortalizas, granos y más</small></div></article>
-          <article><span aria-hidden="true">📍</span><div><strong>Origen visible</strong><small>Conoce quién cultiva y dónde</small></div></article>
-          <article><span aria-hidden="true">🤝</span><div><strong>Contacto directo</strong><small>Conversa con cada vendedor</small></div></article>
-        </div>
       </section>
 
       <section class="products-section" id="productos">
@@ -126,25 +105,7 @@
             <button class="outline-btn" id="viewAll">Ver todos <span>→</span></button>
           </div>
           <div class="product-grid" id="productGrid"></div>
-          <p class="catalog-note" hidden>Estas cuatro tarjetas son datos de demostración, no ofertas reales. Las publicaciones reales requieren configurar Supabase.</p>
-        </div>
-      </section>
-
-      <section class="origin-section" aria-labelledby="originTitle">
-        <div class="container origin-card">
-          <div class="origin-gallery">
-            <img class="origin-main-photo" src="assets/images/how-it-works/productor-cafetero-cauca.jpg" alt="Agricultor trabajando entre cafetales en Colombia" loading="lazy" decoding="async" />
-            <img class="origin-small-photo" src="assets/images/how-it-works/mercado-frutas-colombia.jpg" alt="Frutas frescas en un mercado local colombiano" loading="lazy" decoding="async" />
-            <span class="origin-stamp"><strong>100%</strong><small>origen vegetal</small></span>
-          </div>
-          <div class="origin-copy">
-            <span class="section-kicker">El campo colombiano, cerca de ti</span>
-            <h2 id="originTitle">Detrás de cada cosecha hay personas que la hacen posible.</h2>
-            <p>AgroConecta reúne a agricultores, vendedores y compradores alrededor de alimentos vegetales. Explora productos, conoce su origen y conversa directamente con quien los ofrece.</p>
-            <div class="origin-tags" aria-label="Productos vegetales"><span>Frutas</span><span>Café y granos</span><span>Hortalizas</span><span>Tubérculos</span></div>
-            <a class="origin-link" href="pages/catalog.html">Conocer las cosechas <span aria-hidden="true">→</span></a>
-            <a class="origin-credit" href="pages/creditos-imagenes.html">Ver créditos de las fotografías</a>
-          </div>
+          <p class="catalog-note">Precios y publicaciones ilustrativos del prototipo; se conectarán a datos reales al integrar el backend.</p>
         </div>
       </section>
 
@@ -154,7 +115,7 @@
             <div>
               <span class="section-kicker">Del campo a tu mesa</span>
               <h2 id="howTitle">Del campo al comprador, en 3 pasos</h2>
-              <p class="how-subtitle">Descubre productos frescos, conoce quién los ofrece y coordina directamente los detalles de una compra.</p>
+              <p class="how-subtitle">Descubre productos frescos, conoce quién los produce y conecta directamente para hacer realidad tus compras.</p>
             </div>
           </div>
           <div class="steps">
@@ -206,7 +167,7 @@
             <article><span class="benefit-number" aria-hidden="true">03</span><div><h3>Productos de origen vegetal</h3><p>Un espacio dedicado a los productos agrícolas del campo.</p></div></article>
           </div>
           <div class="how-actions">
-            <a class="primary-btn how-cta" href="pages/index.html#productos">Explorar productos <span aria-hidden="true">→</span></a>
+            <a class="primary-btn how-cta" href="#productos">Explorar productos <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -220,7 +181,7 @@
             <button class="primary-btn" id="sellerButton">Registrarme como productor <span>→</span></button>
           </div>
             <div class="seller-art">
-              <img class="seller-photo" src="assets/images/how-it-works/productor-cafetero-cauca.jpg" alt="" loading="lazy" decoding="async" />
+              <img class="seller-photo" src="assets/images/products/hero-produce.jpg" alt="" loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
@@ -229,15 +190,15 @@
     <footer>
       <div class="container footer-grid">
         <div>
-          <a class="brand footer-brand" href="pages/index.html">
-            <img class="brand-logo footer-logo" src="assets/logos/logo-symbol.png" alt="" />
+          <a class="brand footer-brand" href="#">
+            <img class="brand-logo footer-logo" src="assets/logos/agroconecta-icon-192.png" alt="" />
             <span class="brand-copy"><strong>AgroConecta</strong><small>Del campo a tu mesa</small></span>
           </a>
           <p>Conectamos productores agrícolas y compradores en un espacio dedicado a alimentos de origen vegetal.</p>
         </div>
-        <div><h3>Explora</h3><a href="pages/catalog.html">Ver productos</a><a href="pages/catalog.html">Categorías</a><a href="pages/como-funciona.html">Cómo funciona</a></div>
-        <div><h3>Comunidad</h3><a href="pages/index.html#vender">Ser productor</a><a href="pages/catalog.html">Comprar productos</a><a href="pages/contacto.html">Ayuda y contacto</a></div>
-        <div><h3>Tu cuenta</h3><button class="footer-action" type="button" data-auth="login">Iniciar sesión</button><button class="footer-action" type="button" data-auth="register">Crear cuenta</button><a href="pages/terminos.html">Términos</a><a href="pages/privacidad.html">Privacidad</a><a href="pages/creditos-imagenes.html">Créditos de imágenes</a></div>
+        <div><h3>Explora</h3><a href="#productos">Ver productos</a><a href="#productos">Categorías</a><a href="#como-funciona">Cómo funciona</a></div>
+        <div><h3>Comunidad</h3><a href="#vender">Ser productor</a><a href="#productos">Comprar productos</a><a href="#vender">Publicar una cosecha</a></div>
+        <div><h3>Tu cuenta</h3><button class="footer-action" type="button" data-auth="login">Iniciar sesión</button><button class="footer-action" type="button" data-auth="register">Crear cuenta</button></div>
       </div>
       <div class="container footer-bottom"><span>© <span id="copyrightYear"></span> AgroConecta. Todos los derechos reservados.</span></div>
     </footer>
@@ -246,7 +207,7 @@
     <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras" aria-hidden="true">
       <div class="drawer-header"><h2>Tu carrito</h2><button id="closeCart" aria-label="Cerrar carrito">×</button></div>
       <div id="cartItems" class="cart-items"><p class="empty-cart">Tu carrito está vacío.</p></div>
-      <div class="cart-footer"><div><span>Total estimado · lista de referencia</span><strong id="cartTotal">COP $0</strong></div><button id="checkoutButton">¿Cómo coordino la compra?</button></div>
+      <div class="cart-footer"><div><span>Total</span><strong id="cartTotal">$0</strong></div><button id="checkoutButton">Continuar compra</button></div>
     </aside>
 
     <div class="detail-overlay" id="detailOverlay" aria-hidden="true">
@@ -269,7 +230,7 @@
           <div class="auth-visual">
             <img src="assets/images/products/hero-produce.jpg" alt="" loading="lazy" decoding="async" />
             <div class="auth-visual-caption">
-              <span class="auth-brand"><img src="assets/logos/logo-symbol.png" alt="" /><span>AgroConecta<small>Del campo a tu mesa</small></span></span>
+              <span class="auth-brand"><img src="assets/logos/agroconecta-icon-192.png" alt="" /><span>AgroConecta<small>Del campo a tu mesa</small></span></span>
               <p>El campo y tu mesa, cada vez más cerca.</p>
             </div>
           </div>
@@ -288,7 +249,7 @@
                 </span>
               </label>
               <div class="auth-options">
-                <a class="auth-link" href="pages/index.html#forgot-password" id="forgotPassword">¿Olvidaste tu contraseña?</a>
+                <a class="auth-link" href="#forgot-password" id="forgotPassword">¿Olvidaste tu contraseña?</a>
               </div>
               <p class="auth-status" id="loginStatus" role="status" aria-live="polite"></p>
               <button class="auth-submit" type="submit">Iniciar sesión</button>
@@ -319,6 +280,13 @@
                 <legend>Selecciona tu perfil</legend>
                 <div class="role-cards">
                   <label class="role-card">
+                    <input type="radio" name="role" value="buyer" required />
+                    <span class="role-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M3 5h3l2 11h10l3-7H7"/><circle cx="9" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>
+                    </span>
+                    <span class="role-copy"><strong>Comprador</strong><small>Quiero explorar y comprar productos agrícolas.</small></span>
+                  </label>
+                  <label class="role-card">
                     <input type="radio" name="role" value="producer" required />
                     <span class="role-icon" aria-hidden="true">
                       <svg viewBox="0 0 24 24"><path d="M12 20v-8m0 4c-4.4 0-7-2.8-7-7 4.4 0 7 2.8 7 7Zm0-3c0-4.4 2.8-7 7-7 0 4.4-2.8 7-7 7Z"/><path d="M4 21h16M6 21l1-3m11 3-1-3"/></svg>
@@ -338,13 +306,6 @@
                       <svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5 11h-13L4 9Z"/><path d="M8 9l4-6 4 6M8 14v3m4-3v3m4-3v3"/></svg>
                     </span>
                     <span class="role-copy"><strong>Vendedor</strong><small>Quiero ofrecer productos en AgroConecta.</small></span>
-                  </label>
-                  <label class="role-card">
-                    <input type="radio" name="role" value="buyer" required />
-                    <span class="role-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 1.9-1.4L22 9H6"/><path d="M10 21h.01M18 21h.01"/></svg>
-                    </span>
-                    <span class="role-copy"><strong>Comprador</strong><small>Quiero explorar productos y contactar vendedores.</small></span>
                   </label>
                 </div>
               </fieldset>
@@ -392,6 +353,8 @@
     <script src="js/config/supabase-config.js"></script>
     <script src="js/config/supabase-client.js"></script>
     <script src="js/core/media.js"></script>
+    <script src="js/core/cart.js"></script>
+    <script src="js/core/navigation.js"></script>
     <script src="js/core/script.js"></script>
     <script src="js/auth/auth.js"></script>
   </body>
