@@ -49,6 +49,8 @@ AgroConecta/
 
 El frontend sigue siendo HTML, CSS y JavaScript sin proceso de build. La carpeta `frontend/` es el raíz web de la aplicación; el `index.html` del proyecto redirige a la página principal. No existe un servidor Express independiente: autenticación y datos se conectan directamente a Supabase.
 
+La entrada frontend/index.html permite acceder desde /frontend/ y conserva el fragmento de destino, por ejemplo #vender.
+
 ## Ejecutar localmente
 
 Usa Live Server desde el archivo raíz `index.html`, o inicia un servidor estático desde la carpeta del proyecto:

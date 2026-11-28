@@ -137,7 +137,12 @@
     window.openAuth("login");
   });
   syncAccountButton();
-  document.getElementById("sellerButton").addEventListener("click", () => window.openAuth("register"));
+  document.getElementById("sellerButton").addEventListener("click", () => {
+    const producerRole = registerForm.querySelector('input[name="role"][value="producer"]');
+    producerRole.checked = true;
+    producerRole.dispatchEvent(new Event("change", { bubbles:true }));
+    window.openAuth("register");
+  });
   document.getElementById("closeAuth").addEventListener("click", window.closeAuth);
   document.querySelectorAll("[data-auth]").forEach(button => {
     button.addEventListener("click", () => window.openAuth(button.dataset.auth));
