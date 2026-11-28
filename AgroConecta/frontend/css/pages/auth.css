@@ -841,6 +841,7 @@
 .account-brand { flex:0 0 auto; }
 .account-nav { display:flex; align-items:center; justify-content:center; gap:6px; }
 .account-nav a { min-height:40px; display:inline-flex; align-items:center; border-radius:10px; color:#65756b; padding:0 12px; font-size:12px; font-weight:800; transition:background .2s ease,color .2s ease; }
+.account-nav .account-cart-link { position:relative; padding-right:21px; }
 .account-nav a:hover,.account-nav a.active { background:#edf5ef; color:var(--green-800); }
 .account-signout { min-height:41px; border:1px solid #e3c9c7; border-radius:11px; background:#fff8f7; color:#a8323c; padding:0 14px; font-size:12px; font-weight:800; transition:background .2s ease,transform .2s ease; }
 .account-signout:hover { transform:translateY(-1px); background:#ffefed; }
