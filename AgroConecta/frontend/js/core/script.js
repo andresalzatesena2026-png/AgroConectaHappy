@@ -34,7 +34,7 @@ const productDetail = document.getElementById("productDetail");
 const catalogNote = document.querySelector(".catalog-note");
 const showDemoContent = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 const escapeHTML = window.AgroMedia.escapeHTML;
-const cart = new Map();
+let cart = new Map();
 let featuredListings = [];
 document.getElementById("copyrightYear").textContent = new Date().getFullYear();
 
@@ -82,7 +82,9 @@ function renderProducts(items = showDemoContent ? products.slice(0, 4) : []) {
         <div class="producer">Publicado por <strong>${escapeHTML(product.producer)}</strong></div>
         <div class="product-bottom">
           <div class="price">${product.price == null ? "Precio por acordar" : `${window.AgroMedia.formatCOP(product.price)} <span>/ ${escapeHTML(product.unit || "unidad")}</span>`}</div>
-          ${product.price == null ? "" : `<button class="add-btn" aria-label="Agregar ${escapeHTML(product.name)} al carrito de muestra" data-add="${escapeHTML(product.id)}">+</button>`}
+          ${product.price == null || product.availability === "Agotado" || (product.quantity != null && product.quantity <= 0)
+            ? `<span class="product-stock-note">${product.availability === "Agotado" || product.quantity === 0 ? "Agotado" : "Consultar precio"}</span>`
+            : `<button class="add-btn" type="button" aria-label="Agregar ${escapeHTML(product.name)} al carrito" data-add="${escapeHTML(product.id)}">+</button>`}
         </div>
         ${product.isListing
           ? `<a class="detail-btn product-live-link" href="pages/producto.html?source=listing&id=${encodeURIComponent(product.id)}">Ver publicación</a>`
@@ -106,7 +108,7 @@ async function loadFeaturedListings() {
   try {
     const { data:listings, error } = await client
       .from("listings")
-      .select("id,title,category_id,listing_photos(image_url,sort_order),location,price,unit,seller_id")
+      .select("id,title,category_id,listing_photos(image_url,sort_order),location,price,unit,seller_id,availability,quantity")
       .eq("status", "active")
       .order("created_at", { ascending:false })
       .limit(4);
@@ -137,6 +139,10 @@ async function loadFeaturedListings() {
         location:listing.location,
         price:listing.price == null ? null : Number(listing.price),
         unit:listing.unit || "unidad",
+        availability:listing.availability,
+        quantity:listing.quantity == null ? null : Number(listing.quantity),
+        sellerId:listing.seller_id,
+        demo:false,
         isListing:true
       };
     });
@@ -149,8 +155,8 @@ async function loadFeaturedListings() {
 }
 
 function updateCart() {
-  const count = [...cart.values()].reduce((sum, item) => sum + item.quantity, 0);
   const items = [...cart.values()];
+  const count = items.reduce((sum, item) => sum + item.quantity, 0);
   const container = document.getElementById("cartItems");
 
   if (!items.length) {
@@ -167,7 +173,7 @@ function updateCart() {
     container.innerHTML = items.map(item => `
       <div class="cart-item">
         <div class="cart-thumb"><img src="${escapeHTML(item.image)}" alt="" loading="lazy" /></div>
-        <div><h4>${escapeHTML(item.name)}</h4><span>${item.quantity} × ${window.AgroMedia.formatCOP(item.price)}</span></div>
+        <div><h4>${escapeHTML(item.name)}</h4><span>${window.AgroMedia.formatCOP(item.price)} / ${escapeHTML(item.unit)}</span><div class="cart-quantity-control"><button type="button" data-quantity="-1" data-id="${escapeHTML(item.id)}" aria-label="Reducir cantidad">−</button><span>${item.quantity}</span><button type="button" data-quantity="1" data-id="${escapeHTML(item.id)}" aria-label="Aumentar cantidad">+</button></div></div>
         <button class="remove-item" aria-label="Eliminar ${escapeHTML(item.name)}" data-remove="${escapeHTML(item.id)}">×</button>
       </div>
     `).join("");
@@ -177,16 +183,26 @@ function updateCart() {
   const cartCount = document.getElementById("cartCount");
   cartCount.textContent = count > 99 ? "99+" : String(count);
   cartCount.hidden = count === 0;
+  window.AgroCart.refreshBadge();
   document.getElementById("cartButton").classList.toggle("has-items", count > 0);
   document.getElementById("cartButton").setAttribute("aria-label", count ? `Abrir carrito, ${count} productos` : "Abrir carrito, vacío");
   document.getElementById("cartTotal").textContent = window.AgroMedia.formatCOP(total);
 }
 
 function addToCart(product) {
-  const existing = cart.get(product.id);
-  cart.set(product.id, existing ? {...existing, quantity:existing.quantity + 1} : {...product, quantity:1});
-  updateCart();
-  showToast(`${product.name} agregado al carrito de muestra`);
+  try {
+    window.AgroCart.add({
+      ...product,
+      demo:product.demo === true || !product.isListing,
+      producer:product.producer,
+      sellerId:product.sellerId
+    });
+    cart = new Map(window.AgroCart.list().map(item => [item.id, item]));
+    updateCart();
+    showToast(`${product.name} agregado al carrito`);
+  } catch (error) {
+    showToast(error.message);
+  }
 }
 
 function openProductDetails(product) {
@@ -249,6 +265,13 @@ function readDemoFavorites() {
   }
 }
 
+try {
+  cart = new Map(window.AgroCart.list().map(item => [item.id, item]));
+} catch (error) {
+  catalogNote.textContent = error.message;
+  catalogNote.hidden = false;
+}
+
 renderCategories();
 renderProducts();
 updateCart();
@@ -296,8 +319,33 @@ detailOverlay.addEventListener("click", event => {
 
 document.getElementById("cartItems").addEventListener("click", event => {
   const remove = event.target.closest("[data-remove]");
-  if (!remove) return;
-  cart.delete(remove.dataset.remove);
+  const quantityButton = event.target.closest("[data-quantity]");
+  try {
+    if (remove) {
+      window.AgroCart.remove(remove.dataset.remove);
+    } else if (quantityButton) {
+      const item = cart.get(quantityButton.dataset.id);
+      if (!item) return;
+      const nextQuantity = item.quantity + Number(quantityButton.dataset.quantity);
+      if (nextQuantity < 1) window.AgroCart.remove(item.id);
+      else window.AgroCart.setQuantity(item.id, nextQuantity);
+    } else {
+      return;
+    }
+    cart = new Map(window.AgroCart.list().map(item => [item.id, item]));
+    updateCart();
+  } catch (error) {
+    showToast(error.message);
+  }
+});
+
+window.addEventListener("agroconecta:cart-changed", () => {
+  cart = new Map(window.AgroCart.list().map(item => [item.id, item]));
+  updateCart();
+});
+window.addEventListener("storage", event => {
+  if (event.key !== "agroconecta-cart") return;
+  cart = new Map(window.AgroCart.list().map(item => [item.id, item]));
   updateCart();
 });
 
@@ -342,6 +390,3 @@ document.addEventListener("keydown", event => {
   }
 });
 
-document.getElementById("checkoutButton").addEventListener("click", () => {
-  showToast(cart.size ? "Esta lista no envía pedidos ni procesa pagos. Contacta al vendedor desde su publicación para coordinar." : "Agrega productos del catálogo para armar tu lista de compra.");
-});
