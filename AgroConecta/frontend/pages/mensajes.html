@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="../" />
+    <meta name="theme-color" content="#173D2B" /><link rel="icon" href="assets/logos/agroconecta-icon-48.png" />
+    <link rel="stylesheet" href="css/base/styles.css" /><link rel="stylesheet" href="css/pages/dashboard.css" />
+    <title>Mensajes - AgroConecta</title>
+      <script src="js/core/routes.js"></script>
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <aside class="dashboard-sidebar">
+        <a class="dashboard-brand" href="pages/index.html"><img src="assets/logos/agroconecta-icon-192.png" alt="" /><span>AgroConecta</span></a>
+        <nav class="dashboard-nav"><a href="pages/account.html">Mi cuenta</a><a href="pages/favoritos.html">Favoritos</a><a class="active" href="pages/mensajes.html">Mensajes</a><a href="pages/notificaciones.html">Notificaciones</a></nav>
+      </aside>
+      <section class="dashboard-content">
+        <div class="dashboard-heading"><div><span class="section-kicker">Comunicación</span><h1>Mensajes</h1></div><span class="dashboard-status" id="messageStatus"></span></div>
+        <div class="dashboard-grid">
+          <aside class="conversation-list" id="conversationList"><p class="empty-dashboard">Cargando conversaciones…</p></aside>
+          <section class="message-panel">
+            <header class="message-header"><h2 id="messageTitle">Selecciona una conversación</h2></header>
+            <div class="message-thread" id="messageThread"><p class="empty-dashboard">No hay conversación seleccionada.</p></div>
+            <form class="message-compose" id="messageCompose" hidden><textarea id="messageInput" required maxlength="2000" placeholder="Escribe un mensaje"></textarea><button type="submit">Enviar</button></form>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config/supabase-config.js"></script><script src="js/config/supabase-client.js"></script><script src="js/messages/messages.js"></script>
+  </body>
+</html>

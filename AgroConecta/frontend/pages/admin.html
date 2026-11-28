@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="../" />
+    <meta name="theme-color" content="#173D2B" /><link rel="icon" href="assets/logos/agroconecta-icon-48.png" />
+    <link rel="stylesheet" href="css/base/styles.css" /><link rel="stylesheet" href="css/pages/dashboard.css" />
+    <title>Administración - AgroConecta</title>
+      <script src="js/core/routes.js"></script>
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <aside class="dashboard-sidebar">
+        <a class="dashboard-brand" href="pages/index.html"><img src="assets/logos/agroconecta-icon-192.png" alt="" /><span>AgroConecta Admin</span></a>
+        <nav class="dashboard-nav"><a class="active" href="pages/admin.html">Resumen</a><a href="pages/account.html">Mi cuenta</a><a href="pages/mensajes.html">Mensajes</a></nav>
+      </aside>
+      <section class="dashboard-content">
+        <div class="dashboard-heading"><div><span class="section-kicker">Panel seguro</span><h1>Administración</h1></div><span class="dashboard-status" id="adminStatus"></span></div>
+        <div id="adminLocked" class="notice-panel"><p class="empty-dashboard">Verificando permisos…</p></div>
+        <div id="adminWorkspace" hidden>
+          <div class="admin-kpis">
+            <article class="kpi"><strong id="kpiListings">0</strong><span>Publicaciones</span></article>
+            <article class="kpi"><strong id="kpiActive">0</strong><span>Activas</span></article>
+            <article class="kpi"><strong id="kpiReports">0</strong><span>Reportes abiertos</span></article>
+            <article class="kpi"><strong id="kpiUsers">0</strong><span>Perfiles</span></article>
+          </div>
+          <section class="admin-panel">
+            <div class="admin-tabs"><button class="admin-tab active" type="button" data-admin-tab="listings">Publicaciones</button><button class="admin-tab" type="button" data-admin-tab="reports">Reportes</button><button class="admin-tab" type="button" data-admin-tab="users">Usuarios</button><button class="admin-tab" type="button" data-admin-tab="contacts">Contacto</button></div>
+            <div id="adminTable"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config/supabase-config.js"></script><script src="js/config/supabase-client.js"></script><script src="js/admin/admin.js"></script>
+  </body>
+</html>

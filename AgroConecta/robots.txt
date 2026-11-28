@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /frontend/pages/account.html
+Disallow: /frontend/pages/mensajes.html
+Disallow: /frontend/pages/notificaciones.html
+Disallow: /frontend/pages/admin.html
+
+Sitemap: https://classy-nasturtium-1f2017.netlify.app/sitemap.xml

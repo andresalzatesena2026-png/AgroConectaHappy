@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="../" />
+    <meta name="theme-color" content="#173D2B" /><link rel="icon" href="assets/logos/agroconecta-icon-48.png" />
+    <link rel="stylesheet" href="css/base/styles.css" /><link rel="stylesheet" href="css/pages/dashboard.css" />
+    <title>Notificaciones - AgroConecta</title>
+      <script src="js/core/routes.js"></script>
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <aside class="dashboard-sidebar">
+        <a class="dashboard-brand" href="pages/index.html"><img src="assets/logos/agroconecta-icon-192.png" alt="" /><span>AgroConecta</span></a>
+        <nav class="dashboard-nav"><a href="pages/account.html">Mi cuenta</a><a href="pages/favoritos.html">Favoritos</a><a href="pages/mensajes.html">Mensajes</a><a class="active" href="pages/notificaciones.html">Notificaciones</a></nav>
+      </aside>
+      <section class="dashboard-content">
+        <div class="dashboard-heading"><div><span class="section-kicker">Actividad</span><h1>Notificaciones</h1></div><button class="admin-action" id="markAllRead" type="button">Marcar todas como leídas</button></div>
+        <p class="dashboard-status" id="notificationStatus" role="status" aria-live="polite"></p>
+        <div class="notice-panel" id="noticePanel"><p class="empty-dashboard">Cargando notificaciones…</p></div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config/supabase-config.js"></script><script src="js/config/supabase-client.js"></script><script src="js/notifications/notifications.js"></script>
+  </body>
+</html>

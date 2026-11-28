@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="../" />
+    <meta name="theme-color" content="#173D2B" />
+    <link rel="icon" href="assets/logos/agroconecta-icon-48.png" type="image/png" sizes="48x48" />
+    <link rel="stylesheet" href="css/base/styles.css" />
+    <link rel="stylesheet" href="css/pages/catalog.css" />
+    <title>Detalle del producto - AgroConecta</title>
+      <script src="js/core/routes.js"></script>
+  </head>
+  <body>
+    <header class="header catalog-header">
+      <div class="container nav">
+        <a class="brand" href="pages/index.html"><img class="brand-logo" src="assets/logos/agroconecta-icon-192.png" alt="" /><span class="brand-copy"><strong>AgroConecta</strong><small>Del campo a tu mesa</small></span></a>
+        <nav class="nav-links"><a href="pages/index.html">Inicio</a><a class="active" href="pages/catalog.html">Productos</a><a href="pages/index.html#como-funciona">Cómo funciona</a></nav>
+        <div class="nav-actions"><a class="login-btn" href="pages/account.html">Mi cuenta</a></div>
+      </div>
+    </header>
+    <main class="catalog-shell">
+      <div class="container" id="productDetail"></div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config/supabase-config.js"></script>
+    <script src="js/config/supabase-client.js"></script>
+    <script src="js/core/media.js"></script>
+    <script src="js/catalog/catalog-data.js"></script>
+    <script src="js/products/product-detail.js"></script>
+  </body>
+</html>
