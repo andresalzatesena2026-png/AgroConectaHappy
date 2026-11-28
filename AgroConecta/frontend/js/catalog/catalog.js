@@ -17,12 +17,14 @@
   const categoryHero = document.querySelector(".catalog-hero");
   const categoryHeroImage = document.getElementById("catalogCategoryImage");
   const demoNote = document.querySelector(".demo-note");
+  const cartStatus = document.getElementById("catalogCartStatus");
   const client = window.AgroConectaSupabase && window.AgroConectaSupabase.client;
   const escapeHTML = window.AgroMedia.escapeHTML;
   const showDemoContent = ["localhost", "127.0.0.1"].includes(window.location.hostname);
   const defaultCatalogDescription = "Encuentra frutas, verduras, tubérculos, leguminosas y granos en un solo lugar.";
   let realListings = [];
   let realFavoriteIds = new Set();
+  let visibleProducts = [];
 
   function setCatalogNotice(message) {
     demoNote.textContent = message;
@@ -90,7 +92,7 @@
     try {
       const { data:listings, error } = await client
         .from("listings")
-        .select("id,title,variety,category_id,subcategory_id,subcategories(name),listing_photos(image_url,sort_order),location,price,unit,availability,status,seller_id")
+        .select("id,title,variety,category_id,subcategory_id,subcategories(name),listing_photos(image_url,sort_order),location,price,unit,availability,quantity,status,seller_id")
         .eq("status", "active")
         .order("created_at", { ascending:false });
       if (error) throw error;
@@ -116,7 +118,9 @@
           image:window.AgroMedia.publicImageURL(firstPhoto?.image_url, "listing-images") || "assets/images/products/hero-produce.jpg",
           vendor:profile?.organization_name || profile?.full_name || "Vendedor",
           vendorType:profile?.role === "producer" ? "Productor" : profile?.role === "merchant" ? "Comerciante" : "Vendedor",
+          sellerId:listing.seller_id,
           availability:listing.availability,
+          quantity:listing.quantity == null ? null : Number(listing.quantity),
           demo:false
         };
       });
@@ -156,6 +160,7 @@
 
     if (sortFilter.value === "low") items.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
     if (sortFilter.value === "high") items.sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity));
+    visibleProducts = items;
 
     document.getElementById("resultCount").textContent = `${items.length} ${items.length === 1 ? "publicación" : "publicaciones"}`;
     document.getElementById("activeCategory").textContent = categoryName(categoryFilter.value) || "Todas las categorías";
@@ -182,7 +187,11 @@
           <div class="catalog-card-vendor">${escapeHTML(product.vendorType)}: <strong>${escapeHTML(product.vendor)}</strong></div>
           <div class="catalog-card-bottom">
             <div class="catalog-price">${product.price == null ? "Precio por acordar" : `${window.AgroMedia.formatCOP(product.price)} <span>/ ${escapeHTML(product.unit)}</span>`}</div>
-            <a class="catalog-card-link" href="pages/producto.html?${product.demo ? "id" : "source=listing&id"}=${encodeURIComponent(product.id)}">Ver detalle</a>
+          </div>
+          <div class="catalog-card-actions">
+            ${product.price == null || product.availability === "Agotado" || (product.quantity != null && product.quantity <= 0)
+              ? `<a class="catalog-card-link catalog-card-link-wide" href="pages/producto.html?${product.demo ? "id" : "source=listing&id"}=${encodeURIComponent(product.id)}">${product.availability === "Agotado" || product.quantity === 0 ? "Agotado · consultar" : "Consultar precio"}</a>`
+              : `<button class="catalog-add-button" type="button" data-add-to-cart="${escapeHTML(product.id)}">Agregar al carrito</button><a class="catalog-card-link" href="pages/producto.html?${product.demo ? "id" : "source=listing&id"}=${encodeURIComponent(product.id)}">Ver detalle</a>`}
           </div>
         </div>
       </article>
@@ -233,6 +242,33 @@
 
   demoNote.hidden = !showDemoContent;
   grid.addEventListener("click", async event => {
+    const addButton = event.target.closest("[data-add-to-cart]");
+    if (addButton) {
+      const product = visibleProducts.find(item => item.id === addButton.dataset.addToCart);
+      if (!product) return;
+      addButton.disabled = true;
+      try {
+        window.AgroCart.add({
+          id:product.id,
+          name:[product.name, product.variety].filter(Boolean).join(" "),
+          image:product.image,
+          price:product.price,
+          unit:product.unit,
+          producer:product.vendor,
+          location:product.location,
+          demo:product.demo,
+          sellerId:product.sellerId
+        });
+        cartStatus.textContent = `${product.name} se agregó al carrito.`;
+        cartStatus.dataset.state = "success";
+      } catch (error) {
+        cartStatus.textContent = error.message;
+        cartStatus.dataset.state = "error";
+      } finally {
+        addButton.disabled = false;
+      }
+      return;
+    }
     const button = event.target.closest("[data-favorite]");
     if (!button) return;
     const id = button.dataset.favorite;
