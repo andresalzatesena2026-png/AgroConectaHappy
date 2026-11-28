@@ -114,7 +114,29 @@
     return `No se pudo crear la cuenta: ${message}`;
   }
 
-  document.getElementById("loginButton").addEventListener("click", () => window.openAuth("login"));
+  const loginButton = document.getElementById("loginButton");
+  let isAuthenticated = false;
+
+  async function syncAccountButton() {
+    const client = window.AgroConectaSupabase && window.AgroConectaSupabase.client;
+    if (!client) {
+      isAuthenticated = false;
+      loginButton.textContent = "Mi cuenta";
+      return;
+    }
+    const { data } = await client.auth.getSession();
+    isAuthenticated = Boolean(data.session);
+    loginButton.textContent = isAuthenticated ? "Mi cuenta" : "Mi cuenta";
+  }
+
+  loginButton.addEventListener("click", () => {
+    if (isAuthenticated) {
+      window.location.assign(window.AgroRoutes.page("account.html"));
+      return;
+    }
+    window.openAuth("login");
+  });
+  syncAccountButton();
   document.getElementById("sellerButton").addEventListener("click", () => window.openAuth("register"));
   document.getElementById("closeAuth").addEventListener("click", window.closeAuth);
   document.querySelectorAll("[data-auth]").forEach(button => {
