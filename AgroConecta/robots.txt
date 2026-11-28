@@ -5,4 +5,4 @@ Disallow: /frontend/pages/mensajes.html
 Disallow: /frontend/pages/notificaciones.html
 Disallow: /frontend/pages/admin.html
 
-Sitemap: https://classy-nasturtium-1f2017.netlify.app/sitemap.xml
+Sitemap: https://agroconectahappy.agroconect.workers.dev/sitemap.xml

@@ -18,7 +18,10 @@ La autenticación usa Supabase Auth y guarda el perfil y el rol en `public.profi
 5. En Authentication, habilita Email. Con el servidor de ejemplo configurado como `http://localhost:8000`, permite estas URL de redirección:
    - `http://localhost:8000/frontend/pages/account.html`
    - `http://localhost:8000/frontend/pages/reset-password.html`
-   Añade también las URLs HTTPS exactas del dominio final antes de publicar.
+   Para el dominio Workers solicitado, agrega también estas URLs HTTPS exactas cuando el hostname esté activo:
+   - `https://agroconectahappy.agroconect.workers.dev/frontend/pages/account.html`
+   - `https://agroconectahappy.agroconect.workers.dev/frontend/pages/reset-password.html`
+   Configura `https://agroconectahappy.agroconect.workers.dev` como Site URL después de comprobar que responde públicamente.
 6. Inicia Live Server en el `index.html` de la raíz o ejecuta el servidor estático desde la carpeta del proyecto (por ejemplo, `py -m http.server 8000`). Abre `http://localhost:8000`; no uses `file://` para probar Auth.
 7. Después de crear una cuenta de confianza, asigna el primer administrador desde SQL Editor con `update public.profiles p set is_admin = true from auth.users u where p.id = u.id and u.email = 'tu-correo-admin@example.com';` (reemplaza el correo por el de esa cuenta y comprueba que se actualice exactamente una fila). No expongas permisos administrativos desde el cliente.
 8. Completa la identidad y los datos de contacto del responsable antes de publicar la política de privacidad. Configura también los proveedores de correo y límites anti-abuso en Supabase.

@@ -11,6 +11,7 @@
   const organizationLabel = document.getElementById("organizationLabel");
   const mobileLayout = window.matchMedia("(max-width: 900px)");
   let activeMode = "login";
+  let authTrigger = null;
 
   function setStatus(element, message, state) {
     element.textContent = message;
@@ -48,6 +49,12 @@
   }
 
   window.openAuth = function (mode = "login") {
+    if (!authOverlay.classList.contains("open")) {
+      const activeElement = document.activeElement;
+      authTrigger = activeElement instanceof HTMLElement && activeElement !== document.body
+        ? activeElement
+        : null;
+    }
     authOverlay.classList.add("open");
     authOverlay.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
@@ -58,6 +65,8 @@
     authOverlay.classList.remove("open");
     authOverlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
+    if (authTrigger && authTrigger.isConnected) authTrigger.focus();
+    authTrigger = null;
   };
 
   function setBackendUnavailable(statusElement) {
