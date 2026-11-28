@@ -12,6 +12,18 @@
     return node.innerHTML;
   }
 
+  function addToCart(product) {
+    const status = container.querySelector("[data-cart-add-status]");
+    try {
+      window.AgroCart.add(product);
+      status.textContent = `${product.name} se agregó al carrito.`;
+      status.dataset.state = "success";
+    } catch (error) {
+      status.textContent = error.message;
+      status.dataset.state = "error";
+    }
+  }
+
   async function getSessionUser() {
     const { data, error } = await client.auth.getSession();
     if (error) throw error;
@@ -39,7 +51,8 @@
             <div><dt>Variedad</dt><dd>${product.variety}</dd></div><div><dt>Ubicación</dt><dd>${product.location}</dd></div><div><dt>Disponibilidad</dt><dd>${product.availability}</dd></div><div><dt>Tipo de vendedor</dt><dd>${product.vendorType}</dd></div><div><dt>Vendedor</dt><dd>${product.vendor}</dd></div>
           </dl>
           <p class="detail-demo-copy">Esta es una publicación de demostración. Los precios, productos y datos del vendedor no son ofertas reales.</p>
-          <div class="detail-actions"><button type="button" id="detailFavorite">♡ Guardar favorito</button><a href="pages/catalog.html">Ver catálogo</a></div>
+          <div class="detail-actions"><button type="button" id="detailFavorite">♡ Guardar favorito</button>${product.price == null || product.availability === "Agotado" ? "" : '<button type="button" id="detailAddToCart">Agregar al carrito</button>'}<a href="pages/catalog.html">Ver catálogo</a></div>
+          <p class="cart-add-status" data-cart-add-status role="status" aria-live="polite"></p>
         </div>
       </section>`;
     const favoriteButton = document.getElementById("detailFavorite");
@@ -64,6 +77,17 @@
       const next = active ? [...new Set([...stored, product.id])] : stored.filter(value => value !== product.id);
       localStorage.setItem("agroconecta-favorites", JSON.stringify(next));
     });
+    const addButton = document.getElementById("detailAddToCart");
+    if (addButton) addButton.addEventListener("click", () => addToCart({
+      id:product.id,
+      name:`${product.name} ${product.variety}`.trim(),
+      image:product.image,
+      price:product.price,
+      unit:product.unit,
+      producer:product.vendor,
+      location:product.location,
+      demo:true
+    }));
   }
 
   async function renderListing() {
@@ -72,7 +96,7 @@
       return;
     }
     try {
-      const { data:listing, error } = await client.from("listings").select("*").eq("id", id).maybeSingle();
+      const { data:listing, error } = await client.from("listings").select("*").eq("id", id).eq("status", "active").maybeSingle();
       if (error) throw error;
       if (!listing) {
         container.innerHTML = '<section class="catalog-empty"><strong>Publicación no encontrada</strong><p>Puede haber sido retirada o el enlace no es válido.</p></section>';
@@ -101,7 +125,8 @@
             <div class="detail-price">${listing.price == null ? "Precio por acordar" : `${window.AgroMedia.formatCOP(listing.price)} <span>/ ${escapeHTML(listing.unit || "unidad")}</span>`}</div>
             <dl class="detail-facts"><div><dt>Ubicación</dt><dd>${escapeHTML(listing.location)}</dd></div><div><dt>Disponibilidad</dt><dd>${escapeHTML(listing.availability)}</dd></div><div><dt>Vendedor</dt><dd>${profile ? `<a href="pages/perfil.html?id=${encodeURIComponent(profile.id)}">${escapeHTML(profile.full_name)}</a>` : "Perfil no disponible"}</dd></div></dl>
             <p class="detail-demo-copy">${escapeHTML(listing.description || "Sin descripción adicional.")}</p>
-            <div class="detail-actions"><button type="button" id="listingFavorite">♡ Guardar favorito</button><button type="button" id="contactSeller">Contactar</button><button type="button" id="reportListingButton">Reportar</button></div>
+            <div class="detail-actions"><button type="button" id="listingFavorite">♡ Guardar favorito</button>${listing.price == null || listing.availability === "Agotado" || (listing.quantity != null && Number(listing.quantity) <= 0) ? "" : '<button type="button" id="listingAddToCart">Agregar al carrito</button>'}<button type="button" id="contactSeller">Contactar</button><button type="button" id="reportListingButton">Reportar</button></div>
+            <p class="cart-add-status" data-cart-add-status role="status" aria-live="polite"></p>
             <form class="report-form" id="reportListingForm" hidden>
               <label>Motivo del reporte<select name="reason" required><option value="">Selecciona un motivo</option><option>Información engañosa</option><option>Producto no permitido</option><option>Precio o disponibilidad incorrectos</option><option>Comportamiento inapropiado</option><option>Otro</option></select></label>
               <label>Detalles<textarea name="details" maxlength="1000" rows="3" placeholder="Describe brevemente el problema"></textarea></label>
@@ -110,6 +135,18 @@
             </form>
           </div>
         </section>`;
+      const addButton = document.getElementById("listingAddToCart");
+      if (addButton) addButton.addEventListener("click", () => addToCart({
+        id:listing.id,
+        name:listing.title,
+        image:productPhotos[0],
+        price:Number(listing.price),
+        unit:listing.unit || "unidad",
+        producer:profile?.organization_name || profile?.full_name || "Vendedor",
+        location:listing.location,
+        demo:false,
+        sellerId:listing.seller_id
+      }));
       const favoriteButton = document.getElementById("listingFavorite");
       favoriteButton.classList.toggle("active", isFavorite);
       favoriteButton.setAttribute("aria-pressed", String(isFavorite));
