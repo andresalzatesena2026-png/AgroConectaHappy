@@ -1,0 +1,11 @@
+# Créditos de imágenes
+
+- `productor-cafetero-cauca.jpg`: Neil Palmer / CIAT, trabajador cafetero en Cauca, Colombia. [Fuente en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NP_2DU_colombia_20_lo_(5244256525).jpg). Licencia [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Se usa una miniatura de 960 px; la tarjeta la recorta con `object-fit`.
+- `mercado-frutas-colombia.jpg`: momentcaptured1, “Farmer's Market in Colombia”. [Fuente en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Farmer%27s_Market_in_Colombia.jpg). Licencia [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Se usa una miniatura de 960 px; la tarjeta la recorta con `object-fit`.
+- `cassava.jpg`: Emőke Dénes, “Malpighiales - Manihot esculenta - 1”. [Fuente](https://commons.wikimedia.org/wiki/File:Malpighiales_-_Manihot_esculenta_-_1.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `kidney-beans.jpg`: Rajani Gairshail, “Rajmah beans in Kullu district, Himachal Pradesh,2”. [Fuente](https://commons.wikimedia.org/wiki/File:Rajmah_beans_in_Kullu_district,_Himachal_Pradesh,2.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `lettuce.jpg`: DeFacto, “Lactuca sativa 'Ashbrook'”. [Fuente](https://commons.wikimedia.org/wiki/File:Lactuca_sativa_%27Ashbrook%27.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `oranges.jpg`: Ivar Leidus, “Oranges - whole-halved-segment”. [Fuente](https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `coriander-leaves.jpg`: Rupeshm364, “Coriander Leaves”. [Fuente](https://commons.wikimedia.org/wiki/File:Coriander_Leaves.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `rice-grains.jpg`: Zahoor Ahmad Reshi, “Mushqbudji rice grains close-up”. [Fuente](https://commons.wikimedia.org/wiki/File:Mushqbudji_rice_grains_close-up.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- `potato-sabanera.jpg`: HaJunkiyada, “Liat Portal for Foodie Disorder - Red potatoes”. [Fuente](https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Red_potatoes.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

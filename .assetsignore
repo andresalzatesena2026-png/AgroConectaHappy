@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.wrangler-dist/
+.git/
+supabase/
+docs/
+*.sql
+*.md
+package.json
+package-lock.json
+wrangler.toml
+worker.js
