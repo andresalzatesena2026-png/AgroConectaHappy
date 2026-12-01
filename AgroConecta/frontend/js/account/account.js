@@ -112,6 +112,51 @@
     }).join("");
   }
 
+  async function loadOrders() {
+    const container = document.getElementById("myOrders");
+    const status = document.getElementById("ordersStatus");
+    const { data:orders, error } = await client
+      .from("orders")
+      .select("id,buyer_id,seller_id,status,subtotal,delivery_address,observations,payment_method,payment_status,created_at,order_items(quantity,unit,unit_price,subtotal,listing_id,listings(title))")
+      .or(`buyer_id.eq.${currentUser.id},seller_id.eq.${currentUser.id}`)
+      .order("created_at", { ascending:false });
+    if (error) throw error;
+    if (!orders?.length) {
+      container.innerHTML = "<p>No tienes pedidos ni ventas registrados.</p>";
+      return;
+    }
+    const roleName = { pending:"Pendiente", confirmed:"Confirmado", preparing:"En preparación", in_transit:"En camino", delivered:"Entregado", cancelled:"Cancelado" };
+    container.innerHTML = orders.map(order => {
+      const isSeller = order.seller_id === currentUser.id;
+      const items = (order.order_items || []).map(item =>
+        `<li>${escapeHTML(item.listings?.title || "Producto")} · ${item.quantity} ${escapeHTML(item.unit)} · ${window.AgroMedia.formatCOP(item.subtotal)}</li>`
+      ).join("");
+      const statusOptions = isSeller
+        ? ["pending","confirmed","preparing","in_transit","delivered","cancelled"].map(value =>
+            `<option value="${value}" ${order.status === value ? "selected" : ""}>${roleName[value]}</option>`
+          ).join("")
+        : "";
+      return `
+        <article class="listing-row" data-order-id="${order.id}">
+          <div>
+            <h3>Pedido ${escapeHTML(order.id.slice(0,8).toUpperCase())}</h3>
+            <p><strong>${roleName[order.status] || order.status}</strong> · ${window.AgroMedia.formatCOP(order.subtotal)}</p>
+            <p>Entrega: ${escapeHTML(order.delivery_address)}</p>
+            ${order.observations ? `<p>Notas: ${escapeHTML(order.observations)}</p>` : ""}
+            <ul>${items}</ul>
+          </div>
+          ${isSeller ? `
+            <div class="listing-row-actions">
+              <select data-order-status="${order.id}" aria-label="Estado del pedido">${statusOptions}</select>
+              <button type="button" data-save-order-status="${order.id}">Actualizar estado</button>
+            </div>
+          ` : order.status !== "cancelled" && order.status !== "delivered" ? `
+            <div class="listing-row-actions"><button type="button" data-cancel-order="${order.id}">Cancelar pedido</button></div>
+          ` : ""}
+        </article>`;
+    }).join("");
+  }
+
   function renderEditPhotos(photos) {
     currentListingPhotoCount = photos.length;
     currentListingPhotos.hidden = !photos.length;
@@ -280,6 +325,7 @@
         await loadCatalogOptions();
         await loadListings();
       }
+      await loadOrders();
     } catch (error) {
       welcome.textContent = "No se pudo cargar la cuenta";
       showError(`No se pudo verificar tu perfil: ${error.message}`);
@@ -405,6 +451,39 @@
       }
     } catch (error) {
       setPublishStatus(`No se pudo gestionar la publicación: ${error.message}`, "error");
+    }
+  });
+
+  document.getElementById("myOrders").addEventListener("click", async event => {
+    const saveStatus = event.target.closest("[data-save-order-status]");
+    const cancelOrder = event.target.closest("[data-cancel-order]");
+    const statusElement = document.getElementById("ordersStatus");
+    try {
+      if (saveStatus) {
+        const select = document.querySelector(`[data-order-status="${saveStatus.dataset.saveOrderStatus}"]`);
+        const { error } = await client
+          .from("orders")
+          .update({ status:select.value })
+          .eq("id", saveStatus.dataset.saveOrderStatus);
+        if (error) throw error;
+        statusElement.textContent = "Estado del pedido actualizado.";
+        statusElement.dataset.state = "success";
+        await loadOrders();
+      }
+      if (cancelOrder) {
+        if (!window.confirm("¿Cancelar este pedido? El inventario reservado será restaurado.")) return;
+        const { error } = await client
+          .from("orders")
+          .update({ status:"cancelled" })
+          .eq("id", cancelOrder.dataset.cancelOrder);
+        if (error) throw error;
+        statusElement.textContent = "Pedido cancelado e inventario restaurado.";
+        statusElement.dataset.state = "success";
+        await loadOrders();
+      }
+    } catch (error) {
+      statusElement.textContent = `No se pudo actualizar el pedido: ${error.message}`;
+      statusElement.dataset.state = "error";
     }
   });
 

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="../" />
+    <meta name="theme-color" content="#173D2B" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="assets/logos/agroconecta-icon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="assets/logos/agroconecta-icon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="assets/logos/agroconecta-icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="assets/logos/agroconecta-apple-touch.png" sizes="180x180" />
+    <link rel="stylesheet" href="css/base/styles.css" />
+    <link rel="stylesheet" href="css/pages/auth.css" />
+    <title>Mi cuenta - AgroConecta</title>
+      <script src="js/core/routes.js"></script>
+  </head>
+  <body class="account-page">
+    <header class="account-header">
+      <a class="brand account-brand" href="pages/index.html" aria-label="AgroConecta, inicio">
+        <img class="brand-logo" src="assets/logos/agroconecta-icon-192.png" alt="" />
+        <span class="brand-copy"><strong>AgroConecta</strong><small>Del campo a tu mesa</small></span>
+      </a>
+      <nav class="account-nav" aria-label="Navegación de cuenta">
+        <a href="pages/index.html">Inicio</a>
+        <a href="pages/catalog.html">Productos</a>
+        <a class="account-cart-link" href="pages/cart.html">Carrito <span class="cart-count" data-cart-count aria-live="polite" hidden>0</span></a>
+        <a class="active" href="pages/account.html">Mi cuenta</a>
+      </nav>
+      <button class="account-signout" id="signOutButton" type="button">Cerrar sesión</button>
+    </header>
+    <main class="account-shell">
+      <section class="account-hero" aria-labelledby="accountWelcome">
+        <div class="account-identity">
+          <img class="account-avatar" id="accountAvatar" src="assets/logos/agroconecta-icon-192.png" alt="Foto de perfil" />
+          <div class="account-identity-copy">
+            <span class="account-eyebrow">Tu espacio en AgroConecta</span>
+            <h1 id="accountWelcome">Cargando tu perfil…</h1>
+            <p id="accountEmail"></p>
+            <p class="account-role-chip" id="accountRole"></p>
+          </div>
+        </div>
+        <div class="account-hero-note">
+          <span aria-hidden="true">🌱</span>
+          <p>Administra tu perfil, tus productos y tus conversaciones desde un solo lugar.</p>
+          <a href="pages/account.html#profileSettings">Editar mis datos <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="account-shortcuts" aria-label="Accesos rápidos de tu cuenta">
+        <a class="account-shortcut" href="pages/favoritos.html">
+          <span class="shortcut-icon" aria-hidden="true">♡</span>
+          <span class="shortcut-copy"><strong>Mis favoritos</strong><small>Productos que guardaste</small></span>
+          <span class="account-count-badge" id="favoriteCount" aria-live="polite" hidden>0</span>
+        </a>
+        <a class="account-shortcut" href="pages/mensajes.html">
+          <span class="shortcut-icon" aria-hidden="true">✉</span>
+          <span class="shortcut-copy"><strong>Mensajes</strong><small>Conversaciones con vendedores</small></span>
+          <span class="account-count-badge" id="messageCount" aria-live="polite" hidden>0</span>
+        </a>
+        <a class="account-shortcut" href="pages/notificaciones.html">
+          <span class="shortcut-icon" aria-hidden="true">♢</span>
+          <span class="shortcut-copy"><strong>Notificaciones</strong><small>Avisos pendientes de revisar</small></span>
+          <span class="account-count-badge" id="notificationCount" aria-live="polite" hidden>0</span>
+        </a>
+        <a class="account-shortcut" href="pages/catalog.html">
+          <span class="shortcut-icon" aria-hidden="true">⌕</span>
+          <span class="shortcut-copy"><strong>Explorar productos</strong><small>Encuentra cosechas locales</small></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <p class="auth-status" id="accountStatus" role="status" aria-live="polite"></p>
+
+      <section class="account-role-panel" data-role-panel="producer" hidden>
+        <span class="account-panel-icon" aria-hidden="true">🌾</span>
+        <div><h2>Tu espacio de productor</h2><p>Presenta tus cosechas y mantén actualizados el precio, la disponibilidad y el origen de tus productos.</p></div>
+        <a href="pages/account.html#publishSection">Gestionar publicaciones <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="account-role-panel" data-role-panel="merchant" hidden>
+        <span class="account-panel-icon" aria-hidden="true">🧺</span>
+        <div><h2>Tu espacio de comerciante</h2><p>Explora la oferta agrícola y administra los productos que distribuyes desde AgroConecta.</p></div>
+        <a href="pages/account.html#publishSection">Gestionar publicaciones <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="account-role-panel" data-role-panel="seller" hidden>
+        <span class="account-panel-icon" aria-hidden="true">🌿</span>
+        <div><h2>Tu espacio de vendedor</h2><p>Publica productos vegetales y mantén al día la información que ven los compradores.</p></div>
+        <a href="pages/account.html#publishSection">Gestionar publicaciones <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="account-role-panel buyer-panel" data-role-panel="buyer" hidden>
+        <span class="account-panel-icon" aria-hidden="true">🛒</span>
+        <div><h2>Compra a tu manera</h2><p>Explora productos agrícolas, guarda tus favoritos y conversa directamente con los vendedores. Los pedidos y pagos se coordinan por fuera de AgroConecta.</p></div>
+        <a href="pages/catalog.html">Ver productos <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="publish-section profile-settings" id="settingsSection">
+        <div class="account-section-heading"><div><span class="auth-kicker">Tu perfil</span><h2 id="profileSettings">Datos de tu cuenta</h2><p>Revisa y actualiza la información que compartes con la comunidad.</p></div></div>
+        <form id="profileForm" class="auth-form publish-form">
+          <div class="publish-fields">
+            <label class="auth-field">Nombre completo<input name="fullName" required minlength="3" maxlength="120" /></label>
+            <label class="auth-field">Teléfono<input name="phone" maxlength="30" /></label>
+            <label class="auth-field">Nombre de actividad<input name="organizationName" maxlength="120" /></label>
+            <label class="auth-field">Ubicación<input name="location" maxlength="160" /></label>
+            <label class="auth-field">Foto de perfil<input id="avatarFile" name="avatarFile" type="file" accept="image/jpeg,image/png,image/webp" /><small>JPG, PNG o WebP; máximo 2 MB.</small></label>
+          </div>
+          <label class="auth-field">Descripción pública<textarea name="description" rows="4" maxlength="2000"></textarea></label>
+          <p class="auth-status" id="profileStatus" role="status" aria-live="polite"></p>
+          <button class="auth-submit" type="submit">Guardar perfil</button>
+        </form>
+      </section>
+      <section class="publish-section" id="publishSection" hidden>
+        <div class="account-section-heading">
+          <div><span class="auth-kicker">Publicaciones</span><h2>Publica un producto</h2></div>
+        </div>
+        <form id="publishForm" class="auth-form publish-form" novalidate>
+          <input type="hidden" name="listingId" />
+          <label class="auth-field">Título de la publicación<input name="title" required maxlength="120" placeholder="Ej. Tomate chonto recién cosechado" /></label>
+          <div class="publish-fields">
+            <label class="auth-field">Categoría
+              <select name="categoryId" id="publishCategory" required><option value="">Selecciona una categoría</option></select>
+            </label>
+            <label class="auth-field">Subcategoría
+              <select name="subcategoryId" id="publishSubcategory" required><option value="">Selecciona una subcategoría</option></select>
+            </label>
+            <label class="auth-field">Variedad<input name="variety" maxlength="80" placeholder="Ej. Chonto" /></label>
+            <label class="auth-field">Precio por unidad (COP) <span class="optional-label">Opcional</span><input name="price" type="number" min="0" step="1" placeholder="8500" /><small>Ingresa pesos colombianos. Ejemplo: 8500 = COP $8.500.</small></label>
+            <label class="auth-field">Unidad<select name="unit"><option value="">Sin indicar</option><option value="kg">Kilogramo</option><option value="g">Gramo</option><option value="libra">Libra</option><option value="unidad">Unidad</option><option value="atado">Atado</option><option value="manojo">Manojo</option><option value="bulto">Bulto</option><option value="saco">Saco</option><option value="caja">Caja</option><option value="canastilla">Canastilla</option><option value="docena">Docena</option></select></label>
+            <label class="auth-field">Cantidad ofrecida <span class="optional-label">Opcional</span><input name="quantity" type="number" min="0" step="0.01" /></label>
+            <label class="auth-field">Ubicación<input name="location" required maxlength="160" placeholder="Municipio, departamento" /></label>
+            <label class="auth-field">Disponibilidad<select name="availability"><option value="Disponible">Disponible</option><option value="Temporada">Solo por temporada</option><option value="Por pedido">Por pedido</option><option value="Agotado">Agotado</option></select></label>
+          </div>
+          <label class="auth-field">Descripción<textarea name="description" rows="4" maxlength="2000" placeholder="Cosecha, calidad, condiciones y detalles útiles"></textarea></label>
+          <label class="auth-field">Fotografías del producto<input id="listingPhotos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple /><small id="photoInputHelp">Hasta 5 fotos por publicación, máximo 5 MB por archivo.</small></label>
+          <div class="listing-photos" id="currentListingPhotos" hidden></div>
+          <p class="auth-status" id="publishStatus" role="status" aria-live="polite"></p>
+          <div class="publish-actions"><button class="auth-submit" type="submit" id="publishSubmit">Publicar producto</button><button type="button" id="cancelPublish" hidden>Cancelar edición</button></div>
+        </form>
+        <div class="account-section-heading my-listings-heading"><div><span class="auth-kicker">Gestiona</span><h2>Mis publicaciones</h2></div></div>
+        <div id="myListings" class="my-listings"><p>Cargando publicaciones…</p></div>
+      </section>
+      <section class="publish-section" id="ordersSection">
+        <div class="account-section-heading"><div><span class="auth-kicker">Pedidos</span><h2>Mis pedidos y ventas</h2></div></div>
+        <p class="auth-status" id="ordersStatus" role="status" aria-live="polite"></p>
+        <div id="myOrders" class="my-listings"><p>Cargando pedidos…</p></div>
+      </section>
+      <div class="account-bottom-link"><a href="pages/index.html">← Volver a AgroConecta</a></div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config/supabase-config.js"></script>
+    <script src="js/config/supabase-client.js"></script>
+    <script src="js/core/media.js"></script>
+    <script src="js/core/cart.js"></script>
+    <script src="js/account/account.js"></script>
+  </body>
+</html>

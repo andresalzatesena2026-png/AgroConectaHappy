@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="AgroConecta conecta productores, comerciantes y compradores de productos agrícolas." />
+    <link rel="canonical" href="https://agroconectahappy.agroconect.workers.dev/frontend/pages/index.html" />
+    <title>AgroConecta - Del campo a tu mesa</title>
+  </head>
+  <body>
+    <p>Abriendo AgroConecta...</p>
+    <script>
+      const destination = new URL("pages/index.html", window.location.href);
+      destination.search = window.location.search;
+      destination.hash = window.location.hash;
+      window.location.replace(destination.href);
+    </script>
+    <noscript><p>Para abrir la página, usa <a href="pages/index.html">este enlace</a>.</p></noscript>
+  </body>
+</html>

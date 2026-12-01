@@ -8,6 +8,17 @@
   const supabase = window.AgroConectaSupabase;
   let isCoordinating = false;
 
+  async function hydratePersistentCart() {
+    if (!supabase || !supabase.client) return;
+    try {
+      await window.AgroCart.hydrate(supabase.client);
+      render();
+    } catch (error) {
+      status.textContent = `No se pudo sincronizar el carrito: ${error.message}`;
+      status.dataset.state = "error";
+    }
+  }
+
   function render() {
     try {
       const items = window.AgroCart.list();
@@ -108,6 +119,16 @@
         return;
       }
 
+      const deliveryAddress = document.getElementById("cartDeliveryAddress").value.trim();
+      const paymentMethod = document.getElementById("cartPaymentMethod").value;
+      const observations = document.getElementById("cartObservations").value.trim();
+      if (deliveryAddress.length < 2) {
+        status.textContent = "Ingresa una dirección de entrega válida.";
+        status.dataset.state = "error";
+        document.getElementById("cartDeliveryAddress").focus();
+        return;
+      }
+
       const { data:listings, error:listingsError } = await client
         .from("listings")
         .select("id,title,seller_id,price,unit,status,availability,quantity")
@@ -140,20 +161,21 @@
         return;
       }
 
-      const sentConversationIds = [];
-      const failures = [];
-      for (const item of liveItems) {
-        const listing = listingMap.get(item.id);
-        if (listing.seller_id === buyer.id) {
-          failures.push(`${item.name}: no puedes solicitar tu propia publicación.`);
-          continue;
-        }
-        if (listing.availability === "Agotado" || (listing.quantity != null && item.quantity > Number(listing.quantity))) {
-          failures.push(`${item.name}: no hay suficiente disponibilidad para ${item.quantity} ${listing.unit || item.unit}.`);
-          continue;
-        }
+      const { data:createdOrders, error:orderError } = await client.rpc("create_agroconecta_orders", {
+        p_listing_ids:liveItems.map(item => item.id),
+        p_quantities:liveItems.map(item => item.quantity),
+        p_delivery_address:deliveryAddress,
+        p_observations:observations,
+        p_payment_method:paymentMethod
+      });
+      if (orderError) throw orderError;
+      if (!createdOrders || !createdOrders.length) throw new Error("No se pudo crear ningún pedido.");
 
-        try {
+      const sentConversationIds = [];
+      for (const order of createdOrders) {
+        const sellerItems = liveItems.filter(item => listingMap.get(item.id).seller_id === order.seller_id);
+        for (const item of sellerItems) {
+          const listing = listingMap.get(item.id);
           let { data:conversation, error:conversationError } = await client
             .from("conversations")
             .select("id")
@@ -162,39 +184,23 @@
             .eq("listing_id", listing.id)
             .maybeSingle();
           if (conversationError) throw conversationError;
-
           if (!conversation) {
             const result = await client
               .from("conversations")
               .insert({ buyer_id:buyer.id, seller_id:listing.seller_id, listing_id:listing.id })
               .select("id")
               .single();
-            if (result.error) {
-              if (result.error.code !== "23505") throw result.error;
-              const retry = await client
-                .from("conversations")
-                .select("id")
-                .eq("buyer_id", buyer.id)
-                .eq("seller_id", listing.seller_id)
-                .eq("listing_id", listing.id)
-                .single();
-              if (retry.error) throw retry.error;
-              conversation = retry.data;
-            } else {
-              conversation = result.data;
-            }
+            if (result.error) throw result.error;
+            conversation = result.data;
           }
-
-          const unit = listing.unit || item.unit || "unidad";
-          const currentPrice = listing.price == null ? null : Number(listing.price);
-          const estimatedTotal = currentPrice == null ? "por confirmar" : window.AgroMedia.formatCOP(currentPrice * item.quantity);
           const body = [
-            "Hola, me interesa coordinar la compra de este producto.",
+            "Se creó una solicitud de pedido formal en AgroConecta.",
+            `Código de pedido: ${order.order_id}`,
             `Producto: ${listing.title}`,
-            `Cantidad solicitada: ${item.quantity} ${unit}`,
-            `Precio publicado: ${currentPrice == null ? "por confirmar" : `${window.AgroMedia.formatCOP(currentPrice)} / ${unit}`}`,
-            `Subtotal estimado: ${estimatedTotal}`,
-            "Por favor confirma disponibilidad, precio final, entrega y forma de pago. Esta solicitud no es un pedido confirmado."
+            `Cantidad: ${item.quantity} ${listing.unit || item.unit || "unidad"}`,
+            `Dirección de entrega: ${deliveryAddress}`,
+            `Forma de pago: ${paymentMethod === "cod" ? "Contra entrega" : paymentMethod === "cash" ? "Efectivo" : "Transferencia"}`,
+            "Confirma o actualiza el estado del pedido desde tu cuenta."
           ].join("\n");
           const { error:messageError } = await client.from("messages").insert({
             conversation_id:conversation.id,
@@ -203,26 +209,18 @@
           });
           if (messageError) throw messageError;
           sentConversationIds.push(conversation.id);
-        } catch (error) {
-          failures.push(`${item.name}: ${error.message}`);
         }
       }
 
-      if (sentConversationIds.length) {
-        messagesLink.href = sentConversationIds.length === 1
-          ? `pages/mensajes.html?conversation=${encodeURIComponent(sentConversationIds[0])}`
-          : "pages/mensajes.html";
-        messagesLink.hidden = false;
-      }
-      if (failures.length) {
-        status.textContent = sentConversationIds.length
-          ? `Se enviaron ${sentConversationIds.length} solicitud(es). Algunas no se pudieron enviar: ${failures.join(" ")}`
-          : `No se pudieron enviar las solicitudes: ${failures.join(" ")}`;
-        status.dataset.state = "error";
-      } else {
-        status.textContent = `Se enviaron ${sentConversationIds.length} solicitud(es) a los vendedores. Revisa tus mensajes para continuar la coordinación; aún no es un pedido confirmado.`;
-        status.dataset.state = "success";
-      }
+      for (const item of liveItems) window.AgroCart.remove(item.id);
+      await window.AgroCart.sync(client);
+      render();
+      messagesLink.href = sentConversationIds.length === 1
+        ? `pages/mensajes.html?conversation=${encodeURIComponent(sentConversationIds[0])}`
+        : "pages/mensajes.html";
+      messagesLink.hidden = false;
+      status.textContent = `Se crearon ${createdOrders.length} pedido(s) y se reservó el inventario correspondiente. Los vendedores deben confirmar la solicitud.`;
+      status.dataset.state = "success";
     } catch (error) {
       status.textContent = error.message || "No se pudieron enviar las solicitudes de compra.";
       status.dataset.state = "error";
@@ -241,4 +239,5 @@
     if (event.key === "agroconecta-cart") render();
   });
   render();
+  hydratePersistentCart();
 })();

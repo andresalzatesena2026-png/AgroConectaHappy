@@ -27,6 +27,10 @@
 .cart-summary-row:last-of-type { border-top:1px solid var(--line); padding-top:14px; color:var(--ink); font-weight:700; }
 .cart-summary-row:last-of-type strong { color:var(--green-800); font-size:17px; }
 .cart-summary p { margin:16px 0; border-radius:7px; background:#fff8e8; color:#67572d; padding:11px; font-size:11px; line-height:1.55; }
+.cart-summary label { display:block; margin:12px 0 5px; color:var(--green-900); font-size:11px; font-weight:800; }
+.cart-summary input,.cart-summary select,.cart-summary textarea { width:100%; border:1px solid var(--line); border-radius:7px; background:white; color:var(--ink); font:inherit; font-size:12px; }
+.cart-summary input,.cart-summary select { min-height:41px; padding:0 10px; }
+.cart-summary textarea { min-height:70px; resize:vertical; padding:9px 10px; }
 .cart-clear-button,.cart-summary-cta,.cart-login-link,.cart-messages-link { display:flex; width:100%; min-height:43px; align-items:center; justify-content:center; border:1px solid var(--green-800); border-radius:7px; background:white; color:var(--green-800); font-size:12px; font-weight:800; }
 .cart-login-link[hidden],.cart-messages-link[hidden] { display:none; }
 .cart-summary-cta { cursor:pointer; }

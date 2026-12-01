@@ -66,7 +66,7 @@ Abre `http://localhost:8000`. La entrada raíz redirige a `frontend/pages/index.
 
 1. Crea un proyecto Supabase y conserva una copia exportada de cualquier base de datos que ya tenga datos.
 2. Para una base de datos nueva, revisa y ejecuta `supabase/schema/schema.sql` desde SQL Editor.
-3. Para una base existente que ya tenga las tablas base de AgroConecta, ejecuta las migraciones pendientes en orden: `supabase/migrations/20261124_01_listing_media_and_message_notifications.sql` (si aún no se aplicó) y luego `supabase/migrations/20261125_01_buyer_role_support.sql`. Esta última agrega el rol comprador y restringe las publicaciones para que solo productor, comerciante o vendedor puedan gestionarlas; no borra filas. No ejecutes el esquema completo sobre una base existente.
+3. Para una base existente que ya tenga las tablas base de AgroConecta, ejecuta las migraciones pendientes en orden: `20261124_01_listing_media_and_message_notifications.sql`, `20261125_01_buyer_role_support.sql` y `20261201_01_orders_carts_payments.sql`. La última agrega carrito persistente, pedidos, detalles de pedido y pagos coordinados. No ejecutes el esquema completo sobre una base existente.
 4. En `frontend/js/config/supabase-config.js`, pega la **Project URL** base (`https://<project-ref>.supabase.co`, sin `/rest`) en `url` y la clave pública **Publishable** (`sb_publishable_...`) o **anon** heredada en `publishableKey`. No uses una clave `service_role`/secret.
 5. En Authentication, habilita Email y permite las URL de redirección de tu servidor local; con el servidor de ejemplo de abajo son:
    - `http://localhost:8000/frontend/pages/account.html`
@@ -136,3 +136,17 @@ Para publicar en Cloudflare Workers:
 `.env.example` solo muestra formatos de referencia; este frontend no lee variables `.env`. Los enlaces de la aplicación y las redirecciones de autenticación se generan desde el origen actual, por lo que no dependen de un hostname fijo en JavaScript. La clave `Publishable` configurada en `frontend/js/config/supabase-config.js` es pública por diseño y requiere RLS correcto. Nunca uses una clave `service_role`/secret en el navegador.
 
 El 28 de noviembre de 2026 se verificó que `https://agroconectahappy.agroconect.workers.dev/` y `/frontend/pages/index.html` responden HTTP 200. `agroconect.workers.dev` por sí sola es el subdominio de cuenta, no la URL completa de este Worker.
+
+## Desplegar correcciones
+
+1. Instala dependencias: `npm install`.
+2. Comprueba el Worker: `npm run check`.
+3. Comprueba el paquete: `npx wrangler deploy --dry-run --outdir .wrangler-dist`.
+4. Confirma los cambios en Git y envía la rama `main`:
+   ```powershell
+   git add .
+   git commit -m "Actualizar AgroConecta"
+   git push origin main
+   ```
+5. Cloudflare Workers debe usar `wrangler.toml`, rama `main` y el comando de despliegue `npx wrangler deploy`.
+6. Tras el despliegue, prueba `/`, `/frontend/pages/index.html`, `/frontend/pages/catalog.html`, `/robots.txt`, `/sitemap.xml` y una ruta inexistente.

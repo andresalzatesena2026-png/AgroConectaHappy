@@ -3,7 +3,7 @@
 La autenticación usa Supabase Auth y guarda el perfil y el rol en `public.profiles`. Las contraseñas las administra Supabase Auth; nunca se guardan en la tabla de perfiles.
 
 1. Crea un proyecto en Supabase. Si ya hay datos, exporta una copia de seguridad antes de aplicar cambios.
-2. Base nueva: revisa y ejecuta `supabase/schema/schema.sql` en SQL Editor; incluye el rol comprador. Base existente con las tablas base de AgroConecta: ejecuta en orden las migraciones pendientes: `20261124_01_listing_media_and_message_notifications.sql` (si no la aplicaste) y luego `20261125_01_buyer_role_support.sql`. La segunda agrega el rol comprador y limita la gestión de publicaciones por rol; no borra filas.
+2. Base nueva: revisa y ejecuta `supabase/schema/schema.sql` en SQL Editor. Base existente: ejecuta en orden `20261124_01_listing_media_and_message_notifications.sql`, `20261125_01_buyer_role_support.sql` y `20261201_01_orders_carts_payments.sql`. La última agrega carrito persistente, pedidos, detalles de pedido, reservas de inventario y registros de pago coordinado.
 3. En Supabase, abre **Project Settings → API** (o **API Keys**) y copia:
    - La **Project URL** completa, con formato `https://<project-ref>.supabase.co`. Usa la URL base: no añadas `/rest`, rutas, parámetros ni barras finales.
    - La clave pública **Publishable** (`sb_publishable_...`). En proyectos antiguos también se admite la clave pública **anon**.
@@ -33,7 +33,9 @@ La autenticación usa Supabase Auth y guarda el perfil y el rol en `public.profi
 - El esquema instala los buckets públicos `listing-images` y `profile-avatars` con límites y tipos de archivo permitidos. Las políticas de escritura limitan las rutas de almacenamiento al UUID de la cuenta autenticada.
 - La migración agrega comprobaciones `NOT VALID` para datos nuevos sin revisar automáticamente datos antiguos. Antes del lanzamiento, consulta las restricciones no validadas, corrige registros históricos si es necesario y valídalas de manera controlada.
 - Las fotos y los perfiles públicos son visibles a través de URLs públicas; no subas documentos privados ni datos personales sensibles como imágenes.
-- Los datos del catálogo que incluyen la marca DEMO son ilustrativos. No hay pedidos, pagos, chat en tiempo real ni moderación automática.
+- Los datos del catálogo que incluyen la marca DEMO son ilustrativos.
+- Los pedidos reservan inventario al crearse y restauran la reserva al cancelarse. Los vendedores pueden cambiar el estado del pedido desde la cuenta y los compradores pueden cancelar pedidos pendientes o confirmados.
+- `payments` registra el método acordado y el estado administrativo. La plataforma no procesa cobros ni integraciones bancarias por sí sola.
 
 ## Prueba manual
 

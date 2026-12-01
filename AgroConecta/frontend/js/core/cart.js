@@ -29,6 +29,10 @@
     }
     window.dispatchEvent(new CustomEvent("agroconecta:cart-changed"));
     refreshBadge();
+    const client = window.AgroConectaSupabase && window.AgroConectaSupabase.client;
+    if (client) {
+      sync(client).catch(error => console.warn(`No se pudo sincronizar el carrito: ${error.message}`));
+    }
     return items;
   }
 
@@ -110,7 +114,68 @@
     });
   }
 
-  window.AgroCart = Object.freeze({ list, add, setQuantity, updateListingDetails, remove, clear, refreshBadge });
+  async function hydrate(client) {
+    if (!client) return list();
+    const { data:sessionData, error:sessionError } = await client.auth.getSession();
+    if (sessionError) throw sessionError;
+    const user = sessionData.session && sessionData.session.user;
+    if (!user) return list();
+
+    await client.from("carts").upsert({ user_id:user.id, status:"active" }, { onConflict:"user_id" });
+    const { data:remoteItems, error } = await client
+      .from("cart_items")
+      .select("listing_id,quantity,listings(id,title,seller_id,price,unit,location,status)")
+      .eq("cart_id", user.id);
+    if (error) throw error;
+
+    if (remoteItems && remoteItems.length) {
+      const merged = read();
+      for (const remote of remoteItems) {
+        const existing = merged.find(item => item.id === String(remote.listing_id));
+        if (existing) existing.quantity = Number(remote.quantity);
+        else if (remote.listings && remote.listings.status === "active") {
+          merged.push({
+            id:String(remote.listing_id),
+            name:String(remote.listings.title || "Publicación"),
+            image:"",
+            price:Number(remote.listings.price || 0),
+            unit:String(remote.listings.unit || "unidad"),
+            producer:"Vendedor",
+            location:String(remote.listings.location || ""),
+            quantity:Number(remote.quantity),
+            demo:false,
+            sellerId:String(remote.listings.seller_id || "")
+          });
+        }
+      }
+      save(merged);
+    }
+    return sync(client);
+  }
+
+  async function sync(client) {
+    if (!client) return list();
+    const { data:sessionData, error:sessionError } = await client.auth.getSession();
+    if (sessionError) throw sessionError;
+    const user = sessionData.session && sessionData.session.user;
+    if (!user) return list();
+
+    await client.from("carts").upsert({ user_id:user.id, status:"active" }, { onConflict:"user_id" });
+    await client.from("cart_items").delete().eq("cart_id", user.id);
+    const liveItems = list().filter(item => !item.demo);
+    if (liveItems.length) {
+      const rows = liveItems.map(item => ({
+        cart_id:user.id,
+        listing_id:item.id,
+        quantity:item.quantity
+      }));
+      const { error } = await client.from("cart_items").insert(rows);
+      if (error) throw error;
+    }
+    return list();
+  }
+
+  window.AgroCart = Object.freeze({ list, add, setQuantity, updateListingDetails, remove, clear, refreshBadge, hydrate, sync });
   window.addEventListener("storage", event => {
     if (event.key === storageKey) refreshBadge();
   });
